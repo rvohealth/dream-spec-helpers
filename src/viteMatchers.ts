@@ -55,24 +55,19 @@ declare global {
 }
 
 declare module "vitest" {
-  interface ExpectStatic {
-    toMatchDreamModel(expected: any): CustomMatcherResult
-    toMatchDreamModels(expected: any): CustomMatcherResult
-    toBeWithin(precision: number, expected: number): CustomMatcherResult
-    toEqualCalendarDate(expected: any): CustomMatcherResult
-    toEqualClockTime(expected: any): CustomMatcherResult
-    toEqualClockTimeTz(expected: any): CustomMatcherResult
-    toEqualDateTime(expected: any): CustomMatcherResult
-  }
-
-  interface Assertion {
-    toMatchDreamModel(expected: any): CustomMatcherResult
-    toMatchDreamModels(expected: any): CustomMatcherResult
-    toBeWithin(precision: number, expected: number): CustomMatcherResult
-    toEqualCalendarDate(expected: any): CustomMatcherResult
-    toEqualClockTime(expected: any): CustomMatcherResult
-    toEqualClockTimeTz(expected: any): CustomMatcherResult
-    toEqualDateTime(expected: any): CustomMatcherResult
+  // Vitest 5's matcher augmentation point (expect(), expect.soft, .not, .resolves, .rejects, expect.poll
+  // and asymmetric matchers). R is what a call returns: void for a direct call, since these matchers are
+  // synchronous, and Promise<void> through .resolves, .rejects and expect.poll, which must be awaited.
+  // T is unused but must be declared: a parameter list that differs from Vitest's own is TS2428.
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  interface Matchers<R, T> {
+    toMatchDreamModel(expected: any): R
+    toMatchDreamModels(expected: any): R
+    toBeWithin(precision: number, expected: number): R
+    toEqualCalendarDate(expected: any): R
+    toEqualClockTime(expected: any): R
+    toEqualClockTimeTz(expected: any): R
+    toEqualDateTime(expected: any): R
   }
 }
 
